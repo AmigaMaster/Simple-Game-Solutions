@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 615,
-    "total_words": 709363,
-    "total_actions": 86935
+    "total_files": 616,
+    "total_words": 710998,
+    "total_actions": 87119
   },
   "name": "solutions",
   "type": "directory",
@@ -908,6 +908,16 @@
           "status": "new",
           "words": 519,
           "actions": 76
+        },
+        {
+          "name": "Carver Island 2 - Mrs. Rodriguez's Revenge-EN",
+          "type": "file",
+          "path": "C/Carver Island 2 - Mrs. Rodriguez's Revenge-EN.md",
+          "last_modified": "2026-11-28T23:40:34+01:00",
+          "created": "2026-11-28T23:40:34+01:00",
+          "status": "new",
+          "words": 1635,
+          "actions": 184
         },
         {
           "name": "Case Noir-EN",
