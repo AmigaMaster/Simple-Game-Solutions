@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 617,
-    "total_words": 711275,
-    "total_actions": 87152
+    "total_files": 619,
+    "total_words": 712808,
+    "total_actions": 87351
   },
   "name": "solutions",
   "type": "directory",
@@ -1068,6 +1068,16 @@
           "status": "new",
           "words": 104,
           "actions": 12
+        },
+        {
+          "name": "Crepe Fields - A Scare Among Crows-EN",
+          "type": "file",
+          "path": "C/Crepe Fields - A Scare Among Crows-EN.md",
+          "last_modified": "2026-12-01T00:04:15+01:00",
+          "created": "2026-12-01T00:04:15+01:00",
+          "status": "new",
+          "words": 661,
+          "actions": 79
         },
         {
           "name": "Cryptic-EN",
@@ -5710,6 +5720,16 @@
           "status": "new",
           "words": 217,
           "actions": 42
+        },
+        {
+          "name": "The Mystery of Haunted Hollow-EN",
+          "type": "file",
+          "path": "T/The Mystery of Haunted Hollow-EN.md",
+          "last_modified": "2026-11-30T23:27:49+01:00",
+          "created": "2026-11-30T23:27:49+01:00",
+          "status": "new",
+          "words": 872,
+          "actions": 120
         },
         {
           "name": "The Path Of The Pumpkin-EN",
