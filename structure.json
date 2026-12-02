@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 620,
-    "total_words": 713419,
-    "total_actions": 87428
+    "total_files": 621,
+    "total_words": 713524,
+    "total_actions": 87441
   },
   "name": "solutions",
   "type": "directory",
@@ -4868,6 +4868,16 @@
           "status": "updated",
           "words": 1430,
           "actions": 207
+        },
+        {
+          "name": "Return Home-EN",
+          "type": "file",
+          "path": "R/Return Home-EN.md",
+          "last_modified": "2026-12-03T00:50:14+01:00",
+          "created": "2026-12-03T00:50:14+01:00",
+          "status": "new",
+          "words": 105,
+          "actions": 13
         },
         {
           "name": "Return to Monkey Island-DE",
