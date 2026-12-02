@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 619,
-    "total_words": 712808,
-    "total_actions": 87351
+    "total_files": 620,
+    "total_words": 713419,
+    "total_actions": 87428
   },
   "name": "solutions",
   "type": "directory",
@@ -1686,6 +1686,16 @@
           "status": "new",
           "words": 879,
           "actions": 119
+        },
+        {
+          "name": "Frank the Farmhand - Part 1-EN",
+          "type": "file",
+          "path": "F/Frank the Farmhand - Part 1-EN.md",
+          "last_modified": "2026-12-02T23:44:09+01:00",
+          "created": "2026-12-02T23:44:09+01:00",
+          "status": "new",
+          "words": 611,
+          "actions": 77
         },
         {
           "name": "Frank the Farmhand - Part 2-EN",
