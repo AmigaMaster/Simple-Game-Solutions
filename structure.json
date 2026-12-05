@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 621,
-    "total_words": 713524,
-    "total_actions": 87441
+    "total_files": 623,
+    "total_words": 715754,
+    "total_actions": 87699
   },
   "name": "solutions",
   "type": "directory",
@@ -4940,6 +4940,16 @@
           "actions": 86
         },
         {
+          "name": "Robotragedy-EN",
+          "type": "file",
+          "path": "R/Robotragedy-EN.md",
+          "last_modified": "2026-12-05T01:11:31+01:00",
+          "created": "2026-12-05T01:11:31+01:00",
+          "status": "new",
+          "words": 1799,
+          "actions": 216
+        },
+        {
           "name": "Roots in the Sky - The Hand of Glory 2-EN",
           "type": "file",
           "path": "R/Roots in the Sky - The Hand of Glory 2-EN.md",
@@ -5550,6 +5560,16 @@
           "status": "new",
           "words": 426,
           "actions": 58
+        },
+        {
+          "name": "The Colorless Sylph-EN",
+          "type": "file",
+          "path": "T/The Colorless Sylph-EN.md",
+          "last_modified": "2026-12-04T19:54:02+01:00",
+          "created": "2026-12-04T19:54:02+01:00",
+          "status": "new",
+          "words": 431,
+          "actions": 42
         },
         {
           "name": "The Dark Rites of Arkham-EN",
