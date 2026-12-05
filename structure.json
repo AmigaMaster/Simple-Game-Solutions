@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 623,
-    "total_words": 715754,
-    "total_actions": 87699
+    "total_files": 624,
+    "total_words": 717962,
+    "total_actions": 87990
   },
   "name": "solutions",
   "type": "directory",
@@ -1068,6 +1068,16 @@
           "status": "new",
           "words": 104,
           "actions": 12
+        },
+        {
+          "name": "Crave-EN",
+          "type": "file",
+          "path": "C/Crave-EN.md",
+          "last_modified": "2026-12-06T00:47:14+01:00",
+          "created": "2026-12-06T00:47:14+01:00",
+          "status": "new",
+          "words": 2208,
+          "actions": 291
         },
         {
           "name": "Crepe Fields - A Scare Among Crows-EN",
