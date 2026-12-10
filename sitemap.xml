@@ -2,7 +2,7 @@
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/</loc>
-    <lastmod>2026-12-10T00:10:54+01:00</lastmod>
+    <lastmod>2026-12-11T00:17:17+01:00</lastmod>
   </url>
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=0-9%2F%21-EN.md</loc>
@@ -431,6 +431,10 @@
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=C%2FCryptic-EN.md</loc>
     <lastmod>2026-06-02T00:20:57+02:00</lastmod>
+  </url>
+  <url>
+    <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=C%2FCult%20Vacui-EN.md</loc>
+    <lastmod>2026-12-11T00:17:17+01:00</lastmod>
   </url>
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=C%2FCurse%20of%20Rabenstein%2C%20The-EN.md</loc>
