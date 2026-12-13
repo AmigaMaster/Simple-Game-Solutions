@@ -1,7 +1,7 @@
 {
   "stats": {
     "total_files": 631,
-    "total_words": 726305,
+    "total_words": 726323,
     "total_actions": 89043
   },
   "name": "solutions",
@@ -1505,10 +1505,10 @@
           "name": "Ejected Star Prologue-EN",
           "type": "file",
           "path": "E/Ejected Star Prologue-EN.md",
-          "last_modified": "2026-10-15T00:25:30+02:00",
+          "last_modified": "2026-12-14T00:57:25+01:00",
           "created": "2026-10-15T00:25:30+02:00",
-          "status": "new",
-          "words": 477,
+          "status": "updated",
+          "words": 495,
           "actions": 63
         },
         {
