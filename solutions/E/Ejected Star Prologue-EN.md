@@ -154,3 +154,11 @@ Download the free game from the [Itch.io](https://ejected-star.itch.io)
 - USE `Wire Kit` with `Mop` (`Mop with Wire`)
 - USE `Mop with Wire` with (`Pen`) (`PenMop`)
 - USE `PenMop` with control panel **3 times**
+
+--------------------------------------------------------------------------------
+
+## 8. Video Walkthrough
+
+Ejected Star Prolog Walkthrough (English) (PC, Win) [60 FPS] - No Commentary
+
+[![Walkthrough](https://img.youtube.com/vi/et1QzLTHtJU/0.jpg)](https://www.youtube.com/watch?v=et1QzLTHtJU)
