@@ -1,4 +1,5 @@
 import json
+import os
 import datetime
 import subprocess
 import sys
@@ -23,10 +24,26 @@ EXCLUDED_FILES = {"Template-EN.md"}
 NEW_GRACE = datetime.timedelta(hours=24)
 
 
+def parse_date(value: str) -> datetime.datetime | None:
+    """Parse an ISO 8601 date and convert it to UTC (dates without a time zone count as UTC)."""
+    try:
+        dt = datetime.datetime.fromisoformat(value.strip())
+    except (ValueError, AttributeError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt.astimezone(datetime.timezone.utc)
+
+
+def format_date(dt: datetime.datetime) -> str:
+    """One uniform format for all dates: UTC, whole seconds (Git and file system dates look the same)."""
+    return dt.astimezone(datetime.timezone.utc).replace(microsecond=0).isoformat()
+
+
 def get_last_modified_dates(solutions_dir: Path) -> dict[str, str]:
     """Date of the latest commit per file, read from the Git history in a single pass.
 
-    git log lists commits newest first, so the first time a path appears is its latest change.
+    The newest date per path wins (commit dates are not guaranteed to be in order).
     Returns an empty dict if the history is not available (no Git).
     """
     try:
@@ -38,16 +55,17 @@ def get_last_modified_dates(solutions_dir: Path) -> dict[str, str]:
     except Exception:
         return {}
 
-    modified: dict[str, str] = {}
+    latest: dict[str, datetime.datetime] = {}
     date = None
     for line in output.splitlines():
         if line.startswith("\x01"):
-            date = line[1:].strip()
+            date = parse_date(line[1:])
             continue
-        path = line.strip()
-        if date and path and path not in modified:
-            modified[path] = date
-    return modified
+        if date is None or not line.strip():
+            continue
+        if line not in latest or date > latest[line]:
+            latest[line] = date
+    return {path: format_date(dt) for path, dt in latest.items()}
 
 
 def get_last_modified(file_path: Path, git_dates: dict[str, str]) -> str:
@@ -56,8 +74,8 @@ def get_last_modified(file_path: Path, git_dates: dict[str, str]) -> str:
     if date_str:
         return date_str
 
-    mtime = file_path.stat().st_mtime
-    return datetime.datetime.fromtimestamp(mtime, datetime.timezone.utc).isoformat()
+    mtime = datetime.datetime.fromtimestamp(file_path.stat().st_mtime, datetime.timezone.utc)
+    return format_date(mtime)
 
 
 def get_creation_dates(solutions_dir: Path) -> dict[str, str]:
@@ -90,7 +108,8 @@ def get_creation_dates(solutions_dir: Path) -> dict[str, str]:
     date = None
     for line in output.splitlines():
         if line.startswith("\x01"):
-            date = line[1:].strip()
+            parsed = parse_date(line[1:])
+            date = format_date(parsed) if parsed else None
             continue
         if date is None or not line.strip():
             continue
@@ -109,13 +128,18 @@ def get_creation_dates(solutions_dir: Path) -> dict[str, str]:
 
 
 def classify_change(created: str, last_modified: str) -> str | None:
-    """'new' if the latest change is (practically) the creation, 'updated' if the solution was changed later."""
-    try:
-        created_dt = datetime.datetime.fromisoformat(created)
-        modified_dt = datetime.datetime.fromisoformat(last_modified)
-        return "new" if modified_dt - created_dt <= NEW_GRACE else "updated"
-    except (ValueError, TypeError):
+    """'new' if the latest change is (practically) the creation, 'updated' if the solution was changed later.
+
+    Returns None if the dates cannot be read or contradict each other (change before creation).
+    """
+    created_dt = parse_date(created)
+    modified_dt = parse_date(last_modified)
+    if created_dt is None or modified_dt is None:
         return None
+    delta = modified_dt - created_dt
+    if delta < datetime.timedelta(0):
+        return None
+    return "new" if delta <= NEW_GRACE else "updated"
 
 
 def analyze_file(file_path: Path) -> tuple[int, int]:
@@ -139,13 +163,18 @@ def scan_directory(path: Path, sitemap_entries: list, created_dates: dict,
     total_words = 0
     total_actions = 0
 
-    # Sort for consistent order
-    items = sorted(path.iterdir(), key=lambda x: (not x.is_dir(), x.name.lower()))
+    # Sort for consistent order (the exact name as last key, so names that differ only in case keep a fixed order)
+    items = sorted(path.iterdir(), key=lambda x: (not x.is_dir(), x.name.casefold(), x.name))
 
     for item in items:
         if item.name.startswith("."):
             continue  # Ignore hidden files/folders
-            
+
+        if item.is_symlink():
+            # Never follow links: they could point to files outside the repository or loop back into it
+            print(f"::warning file={item.as_posix()}::Symbolic link ignored.", file=sys.stderr)
+            continue
+
         if item.is_dir():
             sub_tree, sub_files, sub_words, sub_actions = scan_directory(
                 item, sitemap_entries, created_dates, modified_dates
@@ -176,6 +205,12 @@ def scan_directory(path: Path, sitemap_entries: list, created_dates: dict,
                 status = classify_change(created, last_mod)
                 if status:
                     entry["status"] = status
+                else:
+                    print(
+                        f"::warning file={item.as_posix()}::Creation and modification dates are inconsistent,"
+                        " status omitted.",
+                        file=sys.stderr
+                    )
             entry["words"] = words
             entry["actions"] = actions
             tree["children"].append(entry)
@@ -193,21 +228,31 @@ def scan_directory(path: Path, sitemap_entries: list, created_dates: dict,
     return tree, total_files, total_words, total_actions
 
 
-def newest_lastmod(entries: list) -> str:
-    """Newest lastmod of all entries (deterministic, so sitemap.xml only changes when content changes)."""
+def newest_lastmod(entries: list) -> str | None:
+    """Newest lastmod of all entries (deterministic, so sitemap.xml only changes when content changes).
+
+    Returns None without entries: lastmod is optional in a sitemap, and the current time would change every run.
+    """
     newest = None
     for entry in entries:
-        try:
-            dt = datetime.datetime.fromisoformat(entry["lastmod"])
-        except ValueError:
-            continue
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=datetime.timezone.utc)
-        if newest is None or dt > newest[0]:
+        dt = parse_date(entry["lastmod"])
+        if dt is not None and (newest is None or dt > newest[0]):
             newest = (dt, entry["lastmod"])
-    if newest:
-        return newest[1]
-    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+    return newest[1] if newest else None
+
+
+def write_text_atomic(path: Path, content: str) -> None:
+    """Write via a temporary file and replace the target at the end, so an abort never leaves a broken file."""
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def main():
@@ -222,6 +267,11 @@ def main():
     sitemap_entries = []
     created_dates = get_creation_dates(SOLUTIONS_DIR)
     modified_dates = get_last_modified_dates(SOLUTIONS_DIR)
+    if not modified_dates:
+        print(
+            "::warning::Git history not available: file system dates are used for 'last_modified'.",
+            file=sys.stderr
+        )
     data, total_files, total_words, total_actions = scan_directory(
         SOLUTIONS_DIR, sitemap_entries, created_dates, modified_dates
     )
@@ -236,13 +286,9 @@ def main():
         "type": data["type"],
         "children": data["children"]
     }
+    json_text = json.dumps(output_data, ensure_ascii=False, indent=2)
 
-    # 1. Write structure.json
-    with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(output_data, f, ensure_ascii=False, indent=2)
-    print(f"Structure successfully written to {OUTPUT_JSON}.")
-
-    # 2. Build sitemap.xml
+    # Build sitemap.xml
     xml_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
@@ -254,7 +300,9 @@ def main():
     # Add root index page entry
     xml_lines.append("  <url>")
     xml_lines.append(f"    <loc>{xml_escape(BASE_URL + '/')}</loc>")
-    xml_lines.append(f"    <lastmod>{newest_lastmod(sitemap_entries)}</lastmod>")
+    root_lastmod = newest_lastmod(sitemap_entries)
+    if root_lastmod:
+        xml_lines.append(f"    <lastmod>{root_lastmod}</lastmod>")
     xml_lines.append("  </url>")
 
     # Sort entries alphabetically by URL location for clean output
@@ -267,10 +315,13 @@ def main():
         xml_lines.append("  </url>")
 
     xml_lines.append("</urlset>")
+    xml_text = "\n".join(xml_lines) + "\n"
 
-    with open(OUTPUT_SITEMAP, "w", encoding="utf-8") as f:
-        f.write("\n".join(xml_lines) + "\n")
+    # Write both files only after everything was built successfully (each one atomically)
+    write_text_atomic(OUTPUT_JSON, json_text)
+    print(f"Structure successfully written to {OUTPUT_JSON}.")
 
+    write_text_atomic(OUTPUT_SITEMAP, xml_text)
     print(f"Sitemap successfully written to {OUTPUT_SITEMAP}.")
 
 
