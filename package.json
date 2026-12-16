@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "@tailwindcss/typography": "0.5.20",
+    "tailwindcss": "3.4.17"
+  },
+    "scripts": {
+    "build:css": "tailwindcss -i ./res/src/tailwind.css -o ./res/css/tailwind.css",
+    "watch:css": "tailwindcss -i ./res/src/tailwind.css -o ./res/css/tailwind.css --watch"
+  }
+}
