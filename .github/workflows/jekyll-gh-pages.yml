@@ -48,8 +48,8 @@ jobs:
       - name: Commit and push changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          file_pattern: structure.json sitemap.xml
-          commit_message: "chore: auto-update structure.json and sitemap.xml"
+          file_pattern: structure.json sitemap.xml res/css/tailwind.css
+          commit_message: "chore: update generated files"
           branch: master
       - name: Setup Pages
         uses: actions/configure-pages@v5
