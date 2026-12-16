@@ -2,7 +2,7 @@
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/</loc>
-    <lastmod>2026-12-16T17:55:20+00:00</lastmod>
+    <lastmod>2026-12-16T23:07:14+00:00</lastmod>
   </url>
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=0-9%2F%21-EN.md</loc>
@@ -1751,6 +1751,10 @@
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=M%2FMidnight%20Saturn-EN.md</loc>
     <lastmod>2026-09-28T22:04:18+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=M%2FMind%27s%20Eye-EN.md</loc>
+    <lastmod>2026-12-16T23:07:14+00:00</lastmod>
   </url>
   <url>
     <loc>https://amigamaster.github.io/Simple-Game-Solutions/?file=M%2FMinor%20Minion-EN.md</loc>

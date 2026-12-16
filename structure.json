@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 633,
-    "total_words": 727787,
-    "total_actions": 89217
+    "total_files": 634,
+    "total_words": 728622,
+    "total_actions": 89329
   },
   "name": "solutions",
   "type": "directory",
@@ -4438,6 +4438,16 @@
           "status": "new",
           "words": 925,
           "actions": 92
+        },
+        {
+          "name": "Mind's Eye-EN",
+          "type": "file",
+          "path": "M/Mind's Eye-EN.md",
+          "last_modified": "2026-12-16T23:07:14+00:00",
+          "created": "2026-12-16T23:07:14+00:00",
+          "status": "new",
+          "words": 835,
+          "actions": 112
         },
         {
           "name": "Minor Minion-EN",
