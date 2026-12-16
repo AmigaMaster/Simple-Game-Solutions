@@ -23,21 +23,39 @@ EXCLUDED_FILES = {"Template-EN.md"}
 NEW_GRACE = datetime.timedelta(hours=24)
 
 
-def get_last_modified(file_path: Path) -> str:
-    """Get the latest modified date from Git (if available), otherwise from file system."""
+def get_last_modified_dates(solutions_dir: Path) -> dict[str, str]:
+    """Date of the latest commit per file, read from the Git history in a single pass.
+
+    git log lists commits newest first, so the first time a path appears is its latest change.
+    Returns an empty dict if the history is not available (no Git).
+    """
     try:
-        result = subprocess.run(
-            ["git", "log", "-1", "--format=%cI", str(file_path)],
-            capture_output=True,
-            text=True,
-            check=True
-        )
-        date_str = result.stdout.strip()
-        if date_str:
-            return date_str
+        output = subprocess.run(
+            ["git", "-c", "core.quotepath=false", "log", "--name-only",
+             "--format=%x01%cI", "--", str(solutions_dir)],
+            capture_output=True, text=True, check=True, encoding="utf-8"
+        ).stdout
     except Exception:
-        pass
-    
+        return {}
+
+    modified: dict[str, str] = {}
+    date = None
+    for line in output.splitlines():
+        if line.startswith("\x01"):
+            date = line[1:].strip()
+            continue
+        path = line.strip()
+        if date and path and path not in modified:
+            modified[path] = date
+    return modified
+
+
+def get_last_modified(file_path: Path, git_dates: dict[str, str]) -> str:
+    """Latest modified date from the Git history (pre-read), otherwise from the file system."""
+    date_str = git_dates.get(file_path.as_posix())
+    if date_str:
+        return date_str
+
     mtime = file_path.stat().st_mtime
     return datetime.datetime.fromtimestamp(mtime, datetime.timezone.utc).isoformat()
 
@@ -113,7 +131,8 @@ def analyze_file(file_path: Path) -> tuple[int, int]:
         return 0, 0
 
 
-def scan_directory(path: Path, sitemap_entries: list, created_dates: dict) -> tuple[dict, int, int, int]:
+def scan_directory(path: Path, sitemap_entries: list, created_dates: dict,
+                   modified_dates: dict) -> tuple[dict, int, int, int]:
     """Recursive function to build the directory structure and collect sitemap entries."""
     tree = {"name": path.name, "type": "directory", "children": []}
     total_files = 0
@@ -128,7 +147,9 @@ def scan_directory(path: Path, sitemap_entries: list, created_dates: dict) -> tu
             continue  # Ignore hidden files/folders
             
         if item.is_dir():
-            sub_tree, sub_files, sub_words, sub_actions = scan_directory(item, sitemap_entries, created_dates)
+            sub_tree, sub_files, sub_words, sub_actions = scan_directory(
+                item, sitemap_entries, created_dates, modified_dates
+            )
             if sub_tree["children"]:
                 tree["children"].append(sub_tree)
                 total_files += sub_files
@@ -139,7 +160,7 @@ def scan_directory(path: Path, sitemap_entries: list, created_dates: dict) -> tu
             rel_path = item.relative_to(SOLUTIONS_DIR).as_posix()
             if rel_path in EXCLUDED_FILES:
                 continue
-            last_mod = get_last_modified(item)
+            last_mod = get_last_modified(item, modified_dates)
             words, actions = analyze_file(item)
             
             entry = {
@@ -200,7 +221,10 @@ def main():
 
     sitemap_entries = []
     created_dates = get_creation_dates(SOLUTIONS_DIR)
-    data, total_files, total_words, total_actions = scan_directory(SOLUTIONS_DIR, sitemap_entries, created_dates)
+    modified_dates = get_last_modified_dates(SOLUTIONS_DIR)
+    data, total_files, total_words, total_actions = scan_directory(
+        SOLUTIONS_DIR, sitemap_entries, created_dates, modified_dates
+    )
 
     output_data = {
         "stats": {
