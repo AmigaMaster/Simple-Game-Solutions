@@ -173,8 +173,9 @@
 
         /* ------------------------------------------------------------
            Color themes
-           Dark is the existing default. Existing Tailwind layout
-           classes remain unchanged.
+           Dark is the existing default. Light uses a cool, low-glare
+           surface palette with dark slate text and accessible green
+           accents. Existing Tailwind layout classes remain unchanged.
            ------------------------------------------------------------ */
         html { color-scheme: dark; }
         html[data-theme="light"] {
@@ -4691,8 +4692,14 @@ ${t.issueSectionSuggestDesc}
 
         // --- SECTION 9: TABLE OF CONTENTS (TOC) & SCROLL SPY ---
         function createCopyButton(headingId, isToc = false) {
+            // Keep Tailwind utility names as complete static strings. Tailwind's build-time
+            // scanner cannot discover classes assembled from template-string fragments.
+            const className = isToc
+                ? "toc-copy-btn inline-flex items-center ml-2 opacity-70 sm:opacity-0 sm:group-hover/toc:opacity-100 transition-opacity text-emerald-400 hover:text-emerald-300 text-sm cursor-pointer focus:outline-none align-middle relative shrink-0"
+                : "heading-copy-btn inline-flex items-center mr-2 opacity-70 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity text-emerald-400 hover:text-emerald-300 text-sm cursor-pointer focus:outline-none align-middle relative shrink-0";
+
             return createLinkCopyButton({
-                className: `${isToc ? 'toc-copy-btn' : 'heading-copy-btn'} inline-flex items-center ${isToc ? 'ml-2' : 'mr-2'} opacity-70 sm:opacity-0 sm:group-hover${isToc ? '/toc' : ''}:opacity-100 transition-opacity text-emerald-400 hover:text-emerald-300 text-sm cursor-pointer focus:outline-none align-middle relative shrink-0`,
+                className,
                 popupClassName: isToc ? COPY_POPUP_LEFT : COPY_POPUP_RIGHT,
                 title: translations[currentLang].copyChapterLinkTitle,
                 getUrl: () => {
