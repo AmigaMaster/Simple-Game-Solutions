@@ -12,7 +12,18 @@
     <meta property="og:description" content="Discover and contribute to player-centric video game walkthroughs">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://amigamaster.github.io/Simple-Game-Solutions">
-    <meta name="theme-color" content="#10b981">
+    <meta name="theme-color" content="#111827">
+
+    <!-- Apply the saved color scheme before stylesheets render to avoid a flash. -->
+    <script>
+        (function () {
+            let theme = "dark";
+            try { theme = localStorage.getItem("sgs_theme") === "light" ? "light" : "dark"; }
+            catch (e) { /* Storage may be unavailable, especially for file:// URLs. */ }
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+        })();
+    </script>
 
     <script type="application/ld+json">
     {
@@ -159,6 +170,150 @@
         ::-webkit-scrollbar-track{background:transparent}
         ::-webkit-scrollbar-thumb{background:#6b7280;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
         ::-webkit-scrollbar-thumb:hover{background:#9ca3af;background-clip:padding-box}
+
+        /* ------------------------------------------------------------
+           Color themes
+           Dark is the existing default. Existing Tailwind layout
+           classes remain unchanged.
+           ------------------------------------------------------------ */
+        html { color-scheme: dark; }
+        html[data-theme="light"] {
+            color-scheme: light;
+            --sgs-page: #f1f5f9;
+            --sgs-surface: #ffffff;
+            --sgs-surface-soft: #f8fafc;
+            --sgs-surface-muted: #e2e8f0;
+            --sgs-border: #cbd5e1;
+            --sgs-border-strong: #94a3b8;
+            --sgs-text: #172033;
+            --sgs-text-soft: #334155;
+            --sgs-text-muted: #475569;
+            --sgs-text-subtle: #64748b;
+            --sgs-accent: #047857;
+            --sgs-accent-hover: #065f46;
+        }
+
+        html[data-theme="light"] body {
+            background-color: var(--sgs-page) !important;
+            color: var(--sgs-text);
+        }
+
+        /* Neutral surfaces */
+        html[data-theme="light"] [class~="bg-gray-950"] { background-color: var(--sgs-surface) !important; }
+        html[data-theme="light"] [class~="bg-gray-900"] { background-color: var(--sgs-page) !important; }
+        html[data-theme="light"] [class~="bg-gray-800"],
+        html[data-theme="light"] [class~="bg-gray-800/60"] { background-color: var(--sgs-surface) !important; }
+        html[data-theme="light"] [class~="bg-gray-800/80"] { background-color: var(--sgs-surface-soft) !important; }
+        html[data-theme="light"] [class~="bg-gray-700"] { background-color: var(--sgs-surface-muted) !important; }
+        html[data-theme="light"] [class~="bg-gray-600"] { background-color: #cbd5e1 !important; }
+        html[data-theme="light"] [class~="bg-gray-700"].text-white { color: #0f172a !important; }
+        /* Keep the white switch thumb clearly visible when a toggle is off. */
+        html[data-theme="light"] #themeSwitchTrack.bg-gray-700,
+        html[data-theme="light"] #onboardingOverlay button[role="switch"] > span.bg-gray-700 {
+            background-color: #64748b !important;
+        }
+
+        /* Text hierarchy */
+        html[data-theme="light"] [class~="text-gray-100"] { color: #172033 !important; }
+        html[data-theme="light"] [class~="text-gray-200"] { color: #243247 !important; }
+        html[data-theme="light"] [class~="text-gray-300"] { color: #334155 !important; }
+        html[data-theme="light"] [class~="text-gray-400"] { color: #475569 !important; }
+        html[data-theme="light"] [class~="text-gray-500"] { color: #526176 !important; }
+        html[data-theme="light"] [class~="text-gray-950"] { color: #0f172a !important; }
+        html[data-theme="light"] [class~="placeholder-gray-500"]::placeholder { color: #64748b !important; opacity: 1; }
+
+        /* Borders and separators */
+        html[data-theme="light"] [class~="border-gray-700"],
+        html[data-theme="light"] [class~="border-gray-700/50"],
+        html[data-theme="light"] [class~="border-gray-700/60"] { border-color: #cbd5e1 !important; }
+        html[data-theme="light"] [class~="border-gray-600"] { border-color: #94a3b8 !important; }
+
+        /* Green accent: dark enough for readable links and white button labels. */
+        html[data-theme="light"] [class~="bg-emerald-600"] { background-color: #047857 !important; }
+        html[data-theme="light"] [class~="bg-emerald-500"] { background-color: #059669 !important; }
+        html[data-theme="light"] [class~="text-emerald-400"],
+        html[data-theme="light"] [class~="text-emerald-300"] { color: #047857 !important; }
+        html[data-theme="light"] [class~="text-emerald-200"],
+        html[data-theme="light"] [class~="text-emerald-200/80"] { color: #065f46 !important; }
+        html[data-theme="light"] [class~="text-red-400"] { color: #b91c1c !important; }
+        html[data-theme="light"] [class~="bg-red-500/75"] { background-color: #b91c1c !important; }
+        html[data-theme="light"] [class~="border-emerald-600/60"] { border-color: #6ee7b7 !important; }
+        html[data-theme="light"] [class~="border-emerald-700/50"] { border-color: #a7f3d0 !important; }
+        html[data-theme="light"] [class~="border-emerald-400/40"] { border-color: #a7f3d0 !important; }
+        html[data-theme="light"] [class~="border-emerald-500"],
+        html[data-theme="light"] [class~="border-emerald-500/70"] { border-color: #059669 !important; }
+        html[data-theme="light"] [class~="bg-emerald-900/20"],
+        html[data-theme="light"] [class~="bg-emerald-900/60"] { background-color: #ecfdf5 !important; }
+        html[data-theme="light"] [class~="bg-emerald-700/40"] { background-color: #d1fae5 !important; }
+
+        /* Warning and status surfaces */
+        html[data-theme="light"] [class~="bg-amber-900/30"] { background-color: #fffbeb !important; }
+        html[data-theme="light"] [class~="border-amber-600/60"],
+        html[data-theme="light"] [class~="border-amber-500/70"] { border-color: #d97706 !important; }
+        html[data-theme="light"] [class~="text-amber-200"],
+        html[data-theme="light"] [class~="text-amber-100"] { color: #92400e !important; }
+        html[data-theme="light"] [class~="bg-sky-400"] { background-color: #bae6fd !important; }
+
+        /* Hover, focus and selected states */
+        html[data-theme="light"] [class~="hover:bg-gray-700"]:hover,
+        html[data-theme="light"] [class~="hover:bg-gray-700/40"]:hover { background-color: #e2e8f0 !important; }
+        html[data-theme="light"] [class~="hover:bg-gray-800"]:hover { background-color: #f1f5f9 !important; }
+        html[data-theme="light"] [class~="hover:bg-gray-900"]:hover { background-color: #e2e8f0 !important; }
+        html[data-theme="light"] [class~="hover:bg-gray-600"]:hover { background-color: #cbd5e1 !important; }
+        html[data-theme="light"] [class~="hover:text-white"]:hover { color: #0f172a !important; }
+        html[data-theme="light"] [class~="hover:text-emerald-300"]:hover { color: #065f46 !important; }
+        html[data-theme="light"] [class~="hover:border-gray-600"]:hover { border-color: #64748b !important; }
+        html[data-theme="light"] [class~="focus:border-emerald-500"]:focus { border-color: #047857 !important; }
+        html[data-theme="light"] [class~="hover:bg-amber-800/50"]:hover { background-color: #fef3c7 !important; }
+        @media (hover: hover) {
+            html[data-theme="light"] [class~="[@media(hover:hover)]:hover:bg-gray-700"]:hover { background-color: #e2e8f0 !important; }
+            html[data-theme="light"] [class~="[@media(hover:hover)]:hover:bg-emerald-500"]:hover { background-color: #065f46 !important; }
+        }
+        html[data-theme="light"] [class~="hover:bg-emerald-500"]:hover { background-color: #065f46 !important; }
+
+        /* The welcome cards and onboarding headings were deliberately white in dark mode. */
+        html[data-theme="light"] #content-viewer h2.text-white,
+        html[data-theme="light"] #spoilerOffDialogTitle,
+        html[data-theme="light"] #onboardingOverlay h2.text-white,
+        html[data-theme="light"] #onboardingOverlay strong.text-white { color: #0f172a !important; }
+
+        /* Markdown typography and code blocks: retain clear separation in both themes. */
+        html[data-theme="light"] .prose {
+            --tw-prose-body: #334155;
+            --tw-prose-headings: #0f172a;
+            --tw-prose-lead: #475569;
+            --tw-prose-links: #047857;
+            --tw-prose-bold: #0f172a;
+            --tw-prose-counters: #64748b;
+            --tw-prose-bullets: #94a3b8;
+            --tw-prose-hr: #cbd5e1;
+            --tw-prose-quotes: #334155;
+            --tw-prose-quote-borders: #a7f3d0;
+            --tw-prose-captions: #64748b;
+            --tw-prose-code: #065f46;
+            --tw-prose-pre-code: #243247;
+            --tw-prose-pre-bg: #f1f5f9;
+            --tw-prose-th-borders: #cbd5e1;
+            --tw-prose-td-borders: #e2e8f0;
+        }
+        html[data-theme="light"] .prose code:not(pre code) {
+            color: #065f46 !important;
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+        html[data-theme="light"] .prose blockquote {
+            background-color: #f8fafc !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] .prose pre {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+        html[data-theme="light"] .prose pre code { color: #243247 !important; }
+        html[data-theme="light"] #searchHitBar,
+        html[data-theme="light"] #spoilerActionBar { background-color: #f8fafc !important; }
+        html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #94a3b8; background-clip: padding-box; }
+        html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #64748b; background-clip: padding-box; }
     </style>
 </head>
 
@@ -217,6 +372,15 @@
                             <option value="de">Deutsch</option>
                             <option value="en">English</option>
                         </select>
+                    </div>
+                    <div>
+                        <button type="button" id="themeSwitch" role="switch" aria-checked="false" onclick="toggleThemeSetting();"
+                                class="w-full flex items-center justify-between gap-3 bg-gray-950 hover:bg-gray-900 border border-gray-600 focus:outline-none focus:border-emerald-500 rounded-xl px-3 py-2.5 min-h-[44px] cursor-pointer transition-colors">
+                            <span class="text-sm sm:text-xs font-medium text-gray-200 text-left" data-i18n="themeSettingLabel">Helles Farbschema</span>
+                            <span id="themeSwitchTrack" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-gray-700 transition-colors duration-200">
+                                <span id="themeSwitchThumb" class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200 translate-x-1"></span>
+                            </span>
+                        </button>
                     </div>
                     <div>
                         <label for="fontSizeSelect" class="block text-sm sm:text-xs font-medium text-gray-300 mb-1.5" data-i18n="fontSizeLabel">Schriftgröße</label>
@@ -740,6 +904,8 @@
                 importBtn: "Laden",
                 settingsMenuTitle: "Einstellungen",
                 settingsLanguageLabel: "Sprache / Language",
+                themeSettingLabel: "Helles Farbschema",
+                onbThemeHint: "Heller Hintergrund mit dunkler Schrift",
                 importSuccess: "Einstellungen erfolgreich importiert!",
                 importError: "Fehler beim Importieren der Datei (ungültiges Format).",
                 onbHelpMenu: "Einführung",
@@ -908,6 +1074,8 @@
                 importBtn: "Restore",
                 settingsMenuTitle: "Settings",
                 settingsLanguageLabel: "Language / Sprache",
+                themeSettingLabel: "Light theme",
+                onbThemeHint: "Light background with dark text",
                 importSuccess: "Settings successfully imported!",
                 importError: "Error importing file (invalid format).",
                 onbHelpMenu: "Quick start",
@@ -1137,6 +1305,7 @@
                         .filter(key => key.startsWith("sgs_"))
                         .forEach(key => localStorage.removeItem(key));
                     entries.forEach(([key, value]) => localStorage.setItem(key, value));
+                    applyTheme(getCurrentTheme(), false);
                     // Someone who restores a backup is not a new visitor: no quick start afterwards
                     lsSet(ONBOARDING_KEY, "1");
                     closeOnboarding();
@@ -1201,6 +1370,42 @@
         // Look of the on/off switches (settings menu and quick start)
         const SWITCH_TRACK = { on: "bg-emerald-600", off: "bg-gray-700" };
         const SWITCH_THUMB = { on: "translate-x-6", off: "translate-x-1" };
+
+        // Color scheme preference (stored with the other portable SGS settings).
+        const THEME_KEY = "sgs_theme";
+
+        function getCurrentTheme() {
+            return lsGet(THEME_KEY) === "light" ? "light" : "dark";
+        }
+
+        function isLightTheme() {
+            return getCurrentTheme() === "light";
+        }
+
+        function updateThemeSwitchUI() {
+            const enabled = isLightTheme();
+            const btn = $("themeSwitch");
+            const track = $("themeSwitchTrack");
+            const thumb = $("themeSwitchThumb");
+            if (!btn || !track || !thumb) return;
+            btn.setAttribute("aria-checked", String(enabled));
+            setClassPair(track, enabled, [SWITCH_TRACK.on], [SWITCH_TRACK.off]);
+            setClassPair(thumb, enabled, [SWITCH_THUMB.on], [SWITCH_THUMB.off]);
+        }
+
+        function applyTheme(theme, save = true) {
+            const nextTheme = theme === "light" ? "light" : "dark";
+            document.documentElement.dataset.theme = nextTheme;
+            document.documentElement.style.colorScheme = nextTheme;
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            if (themeColor) themeColor.setAttribute("content", nextTheme === "light" ? "#f1f5f9" : "#111827");
+            if (save) lsSet(THEME_KEY, nextTheme);
+            updateThemeSwitchUI();
+        }
+
+        function toggleThemeSetting() {
+            applyTheme(isLightTheme() ? "dark" : "light");
+        }
 
         // Celebration animation setting
         const CELEBRATION_KEY = "sgs_celebration_enabled";
@@ -1936,6 +2141,7 @@ ${t.issueSectionSuggestDesc}
         // --- SECTION 4: APPLICATION INITIALIZATION (BOOTSTRAP) ---
         async function init() {
             setLanguage(currentLang);
+            applyTheme(getCurrentTheme(), false);
             initZoom();
             updateCelebrationSwitchUI();
             initEventDelegation();
@@ -5302,6 +5508,7 @@ ${t.issueSectionSuggestDesc}
                         </div>
                         <p class="mt-2 rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-gray-300 leading-snug" style="zoom: ${font}%">${escapeHtml(t.onbFontSample)}</p>
                     </div>
+                    ${onbSwitchHtml("theme", t.themeSettingLabel, t.onbThemeHint, isLightTheme())}
                     ${onbSwitchHtml("celebration", t.celebrationSettingLabel, t.onbCelebrationHint, isCelebrationEnabled())}
                 </div>`;
         }
@@ -5479,6 +5686,7 @@ ${t.issueSectionSuggestDesc}
                 case "fontMinus": onbChangeFont(-1); break;
                 case "fontPlus": onbChangeFont(1); break;
                 case "celebration": toggleCelebrationSetting(); break;
+                case "theme": toggleThemeSetting(); break;
                 case "spoiler": onbToggleSpoiler(); break;
                 case "demoHeading": onbDemoCount = onbDemoCount === 0 ? 1 : 0; break;
                 case "demoNext": onbDemoCount = Math.min(onbDemoCount + 1, onbDemoTotal); break;
