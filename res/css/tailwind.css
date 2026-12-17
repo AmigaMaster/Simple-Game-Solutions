@@ -1154,6 +1154,10 @@ video {
   visibility: collapse;
 }
 
+.static {
+  position: static;
+}
+
 .fixed {
   position: fixed;
 }
@@ -1948,6 +1952,10 @@ video {
   background-color: rgb(4 120 87 / var(--tw-bg-opacity, 1));
 }
 
+.bg-emerald-700\/40 {
+  background-color: rgb(4 120 87 / 0.4);
+}
+
 .bg-emerald-900\/20 {
   background-color: rgb(6 78 59 / 0.2);
 }
@@ -2331,6 +2339,10 @@ video {
 .text-emerald-200 {
   --tw-text-opacity: 1;
   color: rgb(167 243 208 / var(--tw-text-opacity, 1));
+}
+
+.text-emerald-200\/80 {
+  color: rgb(167 243 208 / 0.8);
 }
 
 .text-emerald-300 {
@@ -2863,7 +2875,15 @@ video {
     opacity: 0;
   }
 
+  .group\/toc:hover .sm\:group-hover\/toc\:opacity-100 {
+    opacity: 1;
+  }
+
   .group\/tree:hover .sm\:group-hover\/tree\:opacity-100 {
+    opacity: 1;
+  }
+
+  .group:hover .sm\:group-hover\:opacity-100 {
     opacity: 1;
   }
 }
