@@ -1,4 +1,4 @@
-# King's Quest 4 - The Persils of Rosella Retold - Walkthrough
+# King's Quest 4 - The Perils of Rosella Retold - Walkthrough
 
 | Version | Date       | Author                                    |
 |:-------:|------------|-------------------------------------------|
