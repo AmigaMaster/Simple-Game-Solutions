@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 635,
-    "total_words": 729889,
-    "total_actions": 89499
+    "total_files": 636,
+    "total_words": 732147,
+    "total_actions": 89766
   },
   "name": "solutions",
   "type": "directory",
@@ -2446,6 +2446,16 @@
           "status": "new",
           "words": 3977,
           "actions": 539
+        },
+        {
+          "name": "King's Quest 4 - The Persils of Rosella Retold-EN",
+          "type": "file",
+          "path": "K/King's Quest 4 - The Persils of Rosella Retold-EN.md",
+          "last_modified": "2026-12-18T23:08:21+00:00",
+          "created": "2026-12-18T23:08:21+00:00",
+          "status": "new",
+          "words": 2258,
+          "actions": 267
         },
         {
           "name": "King’s Quest 1 - Quest for the Crown VGA-EN",
