@@ -6,14 +6,14 @@
 
 Download the free game from [itch.io](https://cosmicvoid.itch.io/warp-cinema)
 
-## Cinema
+## 1. Cinema
 
 - >**EASTER EGG:**
   >- Enter `CHEAT` as a verb
 - LOOK (1/1)
 - EXIT west
 
-## Snack Bar
+## 2. Snack Bar
 
 - LOOK phone
 - LOOK floor
@@ -29,8 +29,15 @@ Download the free game from [itch.io](https://cosmicvoid.itch.io/warp-cinema)
 - USE COIN WITH POPCORN (4/17)
 - USE PHONE (1/18)
 
-## Bed Room
+## 3. Bed Room
 
 - OPEN SODA (`Cork`) (2/20)
 - USE CORK WITH BOOMBOX (5/25)
 - Watch cutscene (1/26)
+--------------------------------------------------------------------------------
+
+## 4. Video Walkthrough
+
+Warp Cinema (with Easter Egg) Walkthrough (English) (PC, Windows) - No Commentary
+
+[![Walkthrough](https://img.youtube.com/vi/FrjLfpMpI5o/0.jpg)](https://www.youtube.com/watch?v=FrjLfpMpI5o)
