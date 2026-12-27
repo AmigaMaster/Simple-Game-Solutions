@@ -1206,3 +1206,11 @@
 
 - TAKE sign (`Sign`)
 - USE `Sign` with Popoeilo
+
+--------------------------------------------------------------------------------
+
+## 31. Video Walkthrough
+
+Zniw Adventure Walkthrough (English) (PC, Win) [60 FPS] - No Commentary
+
+[![Walkthrough](https://img.youtube.com/vi/vnT7n_lMPIA/0.jpg)](https://www.youtube.com/watch?v=vnT7n_lMPIA)
