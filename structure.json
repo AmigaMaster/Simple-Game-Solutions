@@ -1,7 +1,7 @@
 {
   "stats": {
     "total_files": 642,
-    "total_words": 735608,
+    "total_words": 735625,
     "total_actions": 90209
   },
   "name": "solutions",
@@ -6575,10 +6575,10 @@
           "name": "Zniw Adventure-EN",
           "type": "file",
           "path": "Z/Zniw Adventure-EN.md",
-          "last_modified": "2025-10-03T13:38:11+00:00",
+          "last_modified": "2026-12-27T00:43:08+00:00",
           "created": "2025-10-03T13:38:11+00:00",
-          "status": "new",
-          "words": 4318,
+          "status": "updated",
+          "words": 4335,
           "actions": 522
         }
       ]
