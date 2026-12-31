@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total_files": 645,
-    "total_words": 737830,
-    "total_actions": 90520
+    "total_files": 646,
+    "total_words": 737923,
+    "total_actions": 90529
   },
   "name": "solutions",
   "type": "directory",
@@ -5760,6 +5760,16 @@
           "status": "new",
           "words": 431,
           "actions": 42
+        },
+        {
+          "name": "The Crackwell Legacy-EN",
+          "type": "file",
+          "path": "T/The Crackwell Legacy-EN.md",
+          "last_modified": "2026-12-31T01:47:04+00:00",
+          "created": "2026-12-31T01:47:04+00:00",
+          "status": "new",
+          "words": 93,
+          "actions": 9
         },
         {
           "name": "The Dark Rites of Arkham-EN",
